@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>密室脫逃：暖光咖啡館的失竊案</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="title">
+        <div class="kicker">密室脫逃 · 推理 · 15 分鐘</div>
+        <h1>暖光咖啡館的失竊案</h1>
+      </div>
+      <div class="meta">
+        <div class="timer">
+          <span class="label">剩餘時間</span>
+          <span id="timeLeft" class="value">15:00</span>
+        </div>
+        <div class="controls">
+          <button id="btnHint" class="btn btn-ghost" title="提示（每題最多 2 次）">提示</button>
+          <button id="btnReset" class="btn btn-danger" title="重來">重來</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="left">
+        <div id="scene" class="scene" aria-live="polite"></div>
+
+        <div class="panel">
+          <div class="panel-hd">
+            <h2>你可以做什麼</h2>
+            <div class="panel-sub" id="objective"></div>
+          </div>
+          <div id="actions" class="actions"></div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="panel">
+          <div class="panel-hd">
+            <h2>背包</h2>
+            <div class="panel-sub">線索會出現在這裡</div>
+          </div>
+          <ul id="inventory" class="inventory"></ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd">
+            <h2>筆記</h2>
+            <div class="panel-sub">你自己整理的推理要點（自動保存）</div>
+          </div>
+          <textarea id="notes" class="notes" placeholder="例如：
+- 牆上有『02/14』
+- 菜單上圈了『7』
+- 收據上有『18:53』..."></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd">
+            <h2>解碼器</h2>
+            <div class="panel-sub">遇到鎖就用它</div>
+          </div>
+          <div class="decoder">
+            <input id="codeInput" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="輸入密碼" />
+            <button id="codeSubmit" class="btn">提交</button>
+          </div>
+          <div id="codeStatus" class="status"></div>
+        </div>
+
+        <footer class="footer">
+          <div class="small">提示：點「提示」不會直接給答案，會給你下一步的推理方向。</div>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">提示</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modalClose" class="btn">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
